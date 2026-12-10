@@ -1,10 +1,59 @@
-// Korallenkette – Start. Kein Speichern: Zustand nur in Variablen, Neuladen = neue Partie.
-import { initLang, applyStatic, toggleLang } from './i18n.js?v=1';
+// Korallenkette – Start und Navigation. Kein Speichern: Zustand nur in Variablen, Neuladen = neue Partie.
+import { initLang, applyStatic, toggleLang, onLangChange } from './i18n.js?v=1';
+import { frage } from './dialog.js?v=1';
+import { Spiel } from './spiel.js?v=1';
 
 initLang();
 applyStatic();
 
+const screens = {
+  start: document.getElementById('screen-start'),
+  spiel: document.getElementById('screen-spiel'),
+};
+const homeBtn = document.querySelector('[data-action="home"]');
+const ende = document.getElementById('ende');
+
+function zeige(name) {
+  for (const [n, el] of Object.entries(screens)) el.hidden = n !== name;
+  document.body.dataset.screen = name;
+  homeBtn.hidden = name === 'start';
+}
+
+let letztesEnde = null;
+const spiel = new Spiel(screens.spiel, {
+  onEnde: (e) => {
+    letztesEnde = e;
+    zeigeEnde();
+    ende.hidden = false;
+    ende.querySelector('[data-action="nochmal"]').focus();
+  },
+});
+
+function zeigeEnde() {
+  if (!letztesEnde) return;
+  ende.querySelector('.ende-text').textContent = letztesEnde.text;
+  ende.querySelector('.ende-grund').textContent = letztesEnde.grund;
+  ende.querySelector('.ende-maskottchen').src = letztesEnde.gewonnen ? 'img/maskottchen-jubelt.png' : 'img/maskottchen-winkt.png';
+}
+
+function starte() {
+  ende.hidden = true;
+  letztesEnde = null;
+  zeige('spiel');
+  spiel.start();
+}
+
+document.querySelector('[data-action="los"]').addEventListener('click', starte);
+document.querySelector('[data-action="nochmal"]').addEventListener('click', starte);
+document.querySelector('[data-action="zumStart"]').addEventListener('click', () => { ende.hidden = true; zeige('start'); });
+screens.spiel.querySelector('[data-action="neu"]').addEventListener('click', async () => {
+  if (!spiel.laeuft() || await frage('confirm.neu')) starte();
+});
+homeBtn.addEventListener('click', async () => {
+  if (!spiel.laeuft() || await frage('confirm.start')) { ende.hidden = true; zeige('start'); }
+});
 document.querySelector('[data-action="lang"]').addEventListener('click', toggleLang);
+onLangChange(() => { spiel.sprache(); if (!ende.hidden) spiel.p && spiel.ende(); });
 
 // --- Gestensperre (Safari/iPadOS), übernommen aus dem Seepferdchen-Schach ---
 for (const type of ['gesturestart', 'gesturechange', 'gestureend']) {

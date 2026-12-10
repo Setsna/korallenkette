@@ -7,6 +7,8 @@
   <meta name="theme-color" content="#0e2f45">
   <meta name="format-detection" content="telephone=no">
   <title>Korallenkette</title>
+  <link rel="icon" type="image/png" href="img/krabbe-rot.png">
+  <link rel="apple-touch-icon" href="img/krabbe-rot.png">
   <link rel="preload" href="fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/andika-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/app.css?v=1">
@@ -14,20 +16,103 @@
        Adresse genau wie in der Import-Zeile, auch ?v=N. Kommt ein Import dazu oder fällt einer weg: hier mit ändern. -->
   <link rel="modulepreload" href="js/main.js?v=1">
   <link rel="modulepreload" href="js/i18n.js?v=1">
+  <link rel="modulepreload" href="js/dialog.js?v=1">
+  <link rel="modulepreload" href="js/spiel.js?v=1">
+  <link rel="modulepreload" href="js/feld.js?v=1">
+  <link rel="modulepreload" href="js/stein.js?v=1">
+  <link rel="modulepreload" href="js/regeln.js?v=1">
+  <link rel="modulepreload" href="js/partie.js?v=1">
+  <link rel="modulepreload" href="js/ki.js?v=1">
   <script type="module" src="js/main.js?v=1"></script>
 </head>
-<body>
+<body data-screen="start">
   <header class="topbar">
+    <button type="button" class="btn btn-ghost" data-action="home" hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-i18n="btn.home">Start</span>
+    </button>
     <p class="wordmark" data-i18n="app.name">Korallenkette</p>
     <button type="button" class="btn btn-ghost" data-action="lang" data-i18n-aria="btn.lang.aria">
       <span data-i18n="btn.lang">English</span>
     </button>
   </header>
 
-  <main class="screen">
-    <h1 class="tagline" data-i18n="app.tagline">Lege Reihen aus Meerestieren und schließe Korallenketten!</h1>
-    <p class="hinweis" data-i18n="app.soon">Hier entsteht gerade das Spiel. Bald geht es los!</p>
-    <a class="link-btn" href="https://lernlagune.de/" data-i18n="link.lernlagune">Zur Lernlagune</a>
+  <main>
+    <!-- Startbildschirm -->
+    <section id="screen-start" class="screen screen-start">
+      <img class="start-maskottchen" src="img/maskottchen-winkt.png" alt="" draggable="false">
+      <h1 class="tagline" data-i18n="app.tagline">Lege Reihen aus Meerestieren und schließe Korallenketten!</h1>
+      <p class="start-regel" data-i18n="start.regel"></p>
+      <button type="button" class="btn btn-primary btn-gross" data-action="los"><span data-i18n="start.los">Gegen den Computer spielen</span></button>
+      <a class="link-btn" href="https://lernlagune.de/" data-i18n="link.lernlagune">Zur Lernlagune</a>
+    </section>
+
+    <!-- Spiel -->
+    <section id="screen-spiel" class="screen screen-spiel" hidden>
+      <div class="spiel-kopf">
+        <p class="punkte punkte-du" data-spieler="0"><span class="punkte-name" data-i18n="spieler.du">Du</span> <strong class="punkte-zahl">0</strong></p>
+        <p class="punkte punkte-computer" data-spieler="1"><span class="punkte-name" data-i18n="spieler.computer">Computer</span> <strong class="punkte-zahl">0</strong></p>
+        <div class="computer-hand" role="img" data-i18n-aria="hand.computer"></div>
+        <p class="beutel"></p>
+        <button type="button" class="btn btn-ghost btn-klein" data-action="neu"><span data-i18n="btn.neu">Neues Spiel</span></button>
+      </div>
+
+      <div class="feld-platz" role="group" data-i18n-aria="feld.label">
+        <div class="feld-welt"></div>
+        <div class="zoom-knoepfe">
+          <button type="button" class="btn btn-ghost btn-rund" data-zoom="plus" data-i18n-aria="zoom.plus">+</button>
+          <button type="button" class="btn btn-ghost btn-rund" data-zoom="minus" data-i18n-aria="zoom.minus">−</button>
+          <button type="button" class="btn btn-ghost btn-rund" data-zoom="fit" data-i18n-aria="zoom.fit">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="meldung" aria-live="polite">
+        <img class="meldung-maskottchen" src="img/maskottchen-winkt.png" alt="" draggable="false">
+        <div class="meldung-text">
+          <p class="meldung-rechnung"></p>
+          <p class="meldung-status"></p>
+        </div>
+      </div>
+
+      <div class="hand-leiste">
+        <div class="hand" role="group" data-i18n-aria="hand.label"></div>
+        <div class="hand-knoepfe">
+          <button type="button" class="btn btn-ghost" data-action="zurueck"><span data-i18n="btn.zurueck">Zurücknehmen</span></button>
+          <button type="button" class="btn btn-primary" data-action="fertig"><span data-i18n="btn.fertig">Zug fertig</span></button>
+          <button type="button" class="btn btn-ghost" data-action="tauschen"><span data-i18n="btn.tauschen">Tauschen</span></button>
+          <button type="button" class="btn btn-primary" data-action="tauschenOk"><span data-i18n="btn.tauschenOk">Steine tauschen</span></button>
+          <button type="button" class="btn btn-ghost" data-action="abbrechen"><span data-i18n="btn.abbrechen">Abbrechen</span></button>
+          <button type="button" class="btn btn-primary" data-action="aussetzen"><span data-i18n="btn.aussetzen">Aussetzen</span></button>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- Ende einer Partie -->
+  <div class="overlay" id="ende" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ende-titel">
+      <img class="ende-maskottchen" src="img/maskottchen-jubelt.png" alt="" draggable="false">
+      <h2 id="ende-titel" data-i18n="ende.titel">Die Partie ist vorbei!</h2>
+      <p class="ende-text"></p>
+      <p class="ende-grund"></p>
+      <div class="dialog-knoepfe">
+        <button type="button" class="btn btn-primary" data-action="nochmal"><span data-i18n="btn.nochmal">Nochmal spielen</span></button>
+        <button type="button" class="btn btn-ghost" data-action="zumStart"><span data-i18n="btn.zumStart">Zum Start</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rückfrage -->
+  <div class="overlay" id="rueckfrage" hidden>
+    <div class="dialog" role="alertdialog" aria-modal="true" aria-describedby="rueckfrage-text">
+      <p id="rueckfrage-text"></p>
+      <div class="dialog-knoepfe">
+        <button type="button" class="btn btn-primary" data-antwort="ja"><span data-i18n="confirm.yes">Ja</span></button>
+        <button type="button" class="btn btn-ghost" data-antwort="nein"><span data-i18n="confirm.no">Nein</span></button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
