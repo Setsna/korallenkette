@@ -1,0 +1,115 @@
+/* Korallenkette – Grundgerüst, übernommen aus Fischtrio / Seepferdchen-Schach (Navy, Weiß, Wasser).
+   Das eigentliche Design kommt in den späteren Etappen. */
+
+@font-face {
+  font-family: 'Andika';
+  src: url('../fonts/andika-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Andika';
+  src: url('../fonts/andika-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --tiefe: #0e2f45;
+  --navy: #0b3155;
+  --weiss: #ffffff;
+  --panel: rgba(255, 255, 255, 0.9);
+  --radius: 18px;
+  --gap: 12px;
+  --topbar-h: 64px;
+  font-family: 'Andika', 'Trebuchet MS', system-ui, sans-serif;
+  color: var(--navy);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Gestensperre per CSS (Lösung aus dem Seepferdchen-Schach) */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #e6f2ef 0%, #a9d4e1 45%, #3f86a8 85%, #12425f 100%);
+  background-color: #a9d4e1;
+  touch-action: manipulation;          /* kein Doppeltipp-Zoom */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+img { -webkit-user-drag: none; }
+[hidden] { display: none !important; }
+
+.topbar {
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+
+.wordmark {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.btn {
+  font: inherit;
+  font-size: 20px;
+  min-height: 52px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--navy);
+}
+.btn-ghost {
+  background: var(--panel);
+  border-color: rgba(11, 49, 85, 0.25);
+}
+
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  text-align: center;
+}
+
+.tagline { margin: 0; font-size: 32px; }
+.hinweis {
+  margin: 0;
+  font-size: 22px;
+  background: var(--panel);
+  padding: 16px 24px;
+  border-radius: var(--radius);
+}
+.link-btn {
+  font-size: 20px;
+  color: var(--weiss);
+  text-underline-offset: 4px;
+}
