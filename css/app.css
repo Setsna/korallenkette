@@ -113,3 +113,26 @@ img { -webkit-user-drag: none; }
   color: var(--navy);
   text-underline-offset: 4px;
 }
+
+/* --- Stein (Etappe 2) ---
+   Heller Sandgrund, dicker Navy-Rand, unten etwas dicker: wirkt wie ein Spielstein zum Anfassen.
+   Größe über --stein (Standard 64 px; Hand mind. 48 pt laut IPAD-BEDIENUNG.md). */
+.stein {
+  --stein: 64px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--stein);
+  height: var(--stein);
+  background: #fbf3df;
+  border: max(2px, calc(var(--stein) * 0.04)) solid var(--navy);
+  border-bottom-width: max(3px, calc(var(--stein) * 0.08));
+  border-radius: calc(var(--stein) * 0.18);
+  box-sizing: border-box;
+}
+.stein img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  pointer-events: none;
+}
