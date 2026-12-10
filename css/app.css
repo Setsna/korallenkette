@@ -110,6 +110,6 @@ img { -webkit-user-drag: none; }
 }
 .link-btn {
   font-size: 20px;
-  color: var(--weiss);
+  color: var(--navy);
   text-underline-offset: 4px;
 }
