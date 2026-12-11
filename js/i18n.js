@@ -12,7 +12,11 @@ const TEXTS = {
     'link.lernlagune': 'Zur Lernlagune',
 
     'start.regel': 'In einer Reihe haben alle Tiere dieselbe Farbe oder sind dasselbe Tier. Kein Stein darf doppelt sein.',
-    'start.los': 'Gegen den Computer spielen',
+    'start.los': 'Gegen den Computer spielen:',
+    'stufe.einsteiger': 'Einsteiger',
+    'stufe.einsteiger.sub': 'Zum Kennenlernen',
+    'stufe.fortgeschritten': 'Fortgeschritten',
+    'stufe.fortgeschritten.sub': 'Für Profis',
 
     'spieler.du': 'Du',
     'spieler.computer': 'Computer',
@@ -94,7 +98,11 @@ const TEXTS = {
     'link.lernlagune': 'To Lernlagune',
 
     'start.regel': 'In a row, all animals have the same colour or are the same animal. No tile may appear twice.',
-    'start.los': 'Play against the computer',
+    'start.los': 'Play against the computer:',
+    'stufe.einsteiger': 'Beginner',
+    'stufe.einsteiger.sub': 'To get started',
+    'stufe.fortgeschritten': 'Advanced',
+    'stufe.fortgeschritten.sub': 'For experts',
 
     'spieler.du': 'You',
     'spieler.computer': 'Computer',

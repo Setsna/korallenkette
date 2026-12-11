@@ -4,7 +4,7 @@
 import { t, steinName, gross } from './i18n.js?v=1';
 import { key, pruefeZug, erlaubteFelder, randfelder } from './regeln.js?v=1';
 import { neuePartie, legen, tauschen, aussetzen, moeglich, sieger } from './partie.js?v=1';
-import { computerZieht } from './ki.js?v=1';
+import { entscheide, fuehreAus } from './ki.js?v=1';
 import { steinElement } from './stein.js?v=1';
 import { FeldAnsicht } from './feld.js?v=1';
 
@@ -52,7 +52,9 @@ export class Spiel {
     });
   }
 
-  start() {
+  start(stufe = 'einsteiger') {
+    this.stufe = stufe;
+    this.runde = (this.runde || 0) + 1;   // Antworten des Workers aus einer alten Partie verwerfen
     this.p = neuePartie({ spieler: 2 });
     this.auswahl = null;        // id des gewählten Handsteins
     this.neu = [];              // im laufenden Zug gelegt: [{x, y, stein}]
@@ -90,6 +92,7 @@ export class Spiel {
     this.el.querySelector('.punkte-du').classList.toggle('dran', meinZug);
     this.el.querySelector('.punkte-computer').classList.toggle('dran', this.computerDran);
     this.el.querySelector('.beutel').textContent = t('beutel', { n: p.beutel.length });
+    this.el.querySelector('.punkte-stufe').textContent = `(${t(`stufe.${this.stufe}`)})`;
     const ch = this.el.querySelector('.computer-hand');
     ch.replaceChildren(...p.haende[COMPUTER].map(() => {
       const r = document.createElement('span');
@@ -264,22 +267,74 @@ export class Spiel {
   computerZug() {
     this.computerDran = true;
     this.zeichne();
-    this.timer = setTimeout(() => {
-      const z = computerZieht(this.p);
-      this.computerDran = false;
-      if (z.art === 'legen') {
-        this.zuletzt = new Set(z.zug.map((s) => key(s.x, s.y)));
-        const r = z.ergebnis;
-        this.rechnungText = () => t('rechnung.computer', { rechnung: rechnung(r) }) + (r.reihen.some((x) => x.kette) ? ` – ${t('rechnung.kette')}` : '');
-      } else if (z.art === 'tauschen') {
-        const n = this.p.letzterZug.anzahl;
-        this.rechnungText = () => t('info.computerTauscht', { n });
-      } else {
-        this.rechnungText = () => t('info.computerSetztAus');
-      }
-      this.maskottchen = 'winkt';
-      this.nachZug();
-    }, DENKZEIT);
+    const runde = this.runde;
+    const id = (this.anfrage = (this.anfrage || 0) + 1);
+    const beginn = Date.now();
+    const fertig = (entscheidung) => {
+      if (runde !== this.runde || id !== this.anfrage) return;   // inzwischen neue Partie
+      // Mindestens DENKZEIT anzeigen, damit das Kind sieht, dass der Computer dran ist
+      this.timer = setTimeout(() => this.computerHandelt(entscheidung), Math.max(0, DENKZEIT - (Date.now() - beginn)));
+    };
+    const p = this.p;
+    const nachricht = { id, feld: [...p.feld], hand: p.haende[COMPUTER], beutelAnzahl: p.beutel.length, stufe: this.stufe };
+    const w = this.worker();
+    if (w) {
+      this.wartet = fertig;
+      w.postMessage(nachricht);
+    } else {
+      // Notlösung ohne Worker: im Hauptthread rechnen (kurz einfrierend, aber spielbar)
+      setTimeout(() => fertig(entscheide(p.feld, nachricht.hand, nachricht.beutelAnzahl, this.stufe)), 30);
+    }
+  }
+
+  worker() {
+    if (this.w !== undefined) return this.w;
+    try {
+      this.w = new Worker(new URL('./computer-worker.js?v=1', import.meta.url), { type: 'module' });
+      this.w.onmessage = (e) => {
+        const d = e.data;
+        const p = this.p;
+        if (d.fehler || !this.wartet) {
+          console.error('[computer]', d.fehler);
+          if (this.wartet) this.wartet(entscheide(p.feld, p.haende[COMPUTER], p.beutel.length, this.stufe));
+          return;
+        }
+        if (d.id === this.anfrage) this.wartet(d.entscheidung);
+      };
+      this.w.onerror = (e) => {
+        console.error('[computer] Worker-Fehler', e.message);
+        this.w = null;
+        const p = this.p;
+        if (this.computerDran && this.wartet) this.wartet(entscheide(p.feld, p.haende[COMPUTER], p.beutel.length, this.stufe));
+      };
+    } catch (err) {
+      console.error('[computer] Worker nicht verfügbar', err);
+      this.w = null;
+    }
+    return this.w;
+  }
+
+  computerHandelt(entscheidung) {
+    const z = fuehreAus(this.p, entscheidung);
+    this.computerDran = false;
+    if (!z.ergebnis.ok) {   // sollte nie passieren; sicherheitshalber gierig im Hauptthread
+      console.error('[computer] ungültig', z.ergebnis.grund);
+      const p = this.p;
+      this.computerHandelt(entscheide(p.feld, p.haende[COMPUTER], p.beutel.length, 'gierig'));
+      return;
+    }
+    if (z.art === 'legen') {
+      this.zuletzt = new Set(z.zug.map((s) => key(s.x, s.y)));
+      const r = z.ergebnis;
+      this.rechnungText = () => t('rechnung.computer', { rechnung: rechnung(r) }) + (r.reihen.some((x) => x.kette) ? ` – ${t('rechnung.kette')}` : '');
+    } else if (z.art === 'tauschen') {
+      const n = this.p.letzterZug.anzahl;
+      this.rechnungText = () => t('info.computerTauscht', { n });
+    } else {
+      this.rechnungText = () => t('info.computerSetztAus');
+    }
+    this.maskottchen = 'winkt';
+    this.nachZug();
   }
 
   ende() {

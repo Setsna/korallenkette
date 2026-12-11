@@ -51,3 +51,32 @@ test('Computer gegen Computer: 100 Partien enden, Punkte plausibel', () => {
   const schnitt = summeZuege / 100;
   assert.ok(schnitt > 10 && schnitt < 60, `Züge im Schnitt ${schnitt}`);
 });
+
+test('Stufen: alle Entscheidungen gültig; Einsteiger holt im Schnitt weniger Punkte pro Zug als Fortgeschritten', async () => {
+  const { entscheide, fuehreAus } = await import('../js/ki.js?v=1');
+  const schnitt = {};
+  for (const stufe of ['einsteiger', 'fortgeschritten', 'gierig']) {
+    let summe = 0;
+    let zuege = 0;
+    for (let seed = 1; seed <= 15; seed++) {
+      const rng = zufall(seed);
+      const p = neuePartie({ rng });
+      while (!p.vorbei) {
+        const e = entscheide(p.feld, p.haende[p.amZug], p.beutel.length, stufe, rng, p.n);
+        const r = fuehreAus(p, e);
+        assert.equal(r.ergebnis.ok, true, `${stufe} Seed ${seed}: ${r.ergebnis.grund}`);
+        if (e.art === 'legen') { summe += r.ergebnis.punkte; zuege++; }
+      }
+    }
+    schnitt[stufe] = summe / zuege;
+  }
+  assert.ok(schnitt.einsteiger < schnitt.fortgeschritten, JSON.stringify(schnitt));
+  assert.ok(schnitt.fortgeschritten <= schnitt.gierig, JSON.stringify(schnitt));
+});
+
+test('Entscheidung lässt sich verschicken (Worker): nur einfache Daten', async () => {
+  const { entscheide } = await import('../js/ki.js?v=1');
+  const p = neuePartie({ rng: zufall(3) });
+  const e = entscheide(new Map([...p.feld]), p.haende[0], p.beutel.length, 'einsteiger', zufall(3));
+  assert.deepEqual(JSON.parse(JSON.stringify(e)), e);
+});

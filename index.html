@@ -23,6 +23,7 @@
   <link rel="modulepreload" href="js/regeln.js?v=1">
   <link rel="modulepreload" href="js/partie.js?v=1">
   <link rel="modulepreload" href="js/ki.js?v=1">
+  <!-- computer-worker.js lädt der Browser selbst, wenn der Computer das erste Mal zieht -->
   <script type="module" src="js/main.js?v=1"></script>
 </head>
 <body data-screen="start">
@@ -43,7 +44,17 @@
       <img class="start-maskottchen" src="img/maskottchen-winkt.png" alt="" draggable="false">
       <h1 class="tagline" data-i18n="app.tagline">Lege Reihen aus Meerestieren und schließe Korallenketten!</h1>
       <p class="start-regel" data-i18n="start.regel"></p>
-      <button type="button" class="btn btn-primary btn-gross" data-action="los"><span data-i18n="start.los">Gegen den Computer spielen</span></button>
+      <p class="start-waehle" data-i18n="start.los">Gegen den Computer spielen:</p>
+      <div class="stufen">
+        <button type="button" class="stufe-knopf" data-stufe="einsteiger">
+          <span class="stufe-titel" data-i18n="stufe.einsteiger">Einsteiger</span>
+          <span class="stufe-sub" data-i18n="stufe.einsteiger.sub"></span>
+        </button>
+        <button type="button" class="stufe-knopf" data-stufe="fortgeschritten">
+          <span class="stufe-titel" data-i18n="stufe.fortgeschritten">Fortgeschritten</span>
+          <span class="stufe-sub" data-i18n="stufe.fortgeschritten.sub"></span>
+        </button>
+      </div>
       <a class="link-btn" href="https://lernlagune.de/" data-i18n="link.lernlagune">Zur Lernlagune</a>
     </section>
 
@@ -51,7 +62,7 @@
     <section id="screen-spiel" class="screen screen-spiel" hidden>
       <div class="spiel-kopf">
         <p class="punkte punkte-du" data-spieler="0"><span class="punkte-name" data-i18n="spieler.du">Du</span> <strong class="punkte-zahl">0</strong></p>
-        <p class="punkte punkte-computer" data-spieler="1"><span class="punkte-name" data-i18n="spieler.computer">Computer</span> <strong class="punkte-zahl">0</strong></p>
+        <p class="punkte punkte-computer" data-spieler="1"><span class="punkte-name"><span data-i18n="spieler.computer">Computer</span> <span class="punkte-stufe"></span></span> <strong class="punkte-zahl">0</strong></p>
         <div class="computer-hand" role="img" data-i18n-aria="hand.computer"></div>
         <p class="beutel"></p>
         <button type="button" class="btn btn-ghost btn-klein" data-action="neu"><span data-i18n="btn.neu">Neues Spiel</span></button>

@@ -95,6 +95,7 @@ main { flex: 1; min-height: 0; display: flex; }
 :root {
   --akzent: #ffb703;   /* Fokusring, gewählter Stein, erlaubte Felder */
   --sand: #fbf3df;
+  --koralle: #e8572e;  /* letzter Computerzug (Maskottchenfarbe, kräftiger) */
 }
 .btn-primary { background: var(--navy); color: var(--weiss); }
 .btn:disabled { opacity: 0.45; cursor: default; }
@@ -123,6 +124,28 @@ main { flex: 1; min-height: 0; display: flex; }
   padding: 14px 22px;
   border-radius: var(--radius);
 }
+.start-waehle { margin: 4px 0 0; font-size: 22px; font-weight: 700; }
+.stufen { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.stufe-knopf {
+  font: inherit;
+  color: var(--navy);
+  min-width: 240px;
+  min-height: 88px;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  border: 3px solid var(--navy);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+}
+.stufe-knopf:focus-visible { outline: 4px solid var(--akzent); outline-offset: 3px; }
+.stufe-titel { font-size: 26px; font-weight: 700; }
+.stufe-sub { font-size: 18px; }
+.punkte-stufe { font-size: 16px; }
 .link-btn {
   font-size: 20px;
   color: var(--navy);
@@ -200,7 +223,12 @@ main { flex: 1; min-height: 0; display: flex; }
 }
 @keyframes leuchten { 50% { background: rgba(255, 183, 3, 0.6); } }
 .feld-welt .stein.neu { outline: 5px solid var(--akzent); outline-offset: 1px; cursor: pointer; }
-.feld-welt .stein.zuletzt { outline: 4px dashed var(--weiss); outline-offset: 1px; }
+.feld-welt .stein.zuletzt {
+  outline: 5px solid var(--koralle);
+  outline-offset: 1px;
+  animation: aufploppen 0.5s ease-out;
+}
+@keyframes aufploppen { from { transform: scale(0.6); opacity: 0.2; } }
 
 .zoom-knoepfe {
   position: absolute;
@@ -272,7 +300,7 @@ main { flex: 1; min-height: 0; display: flex; }
 .ende-maskottchen { width: 120px; height: 120px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .slot.erlaubt { animation: none; }
+  .slot.erlaubt, .feld-welt .stein.zuletzt { animation: none; }
   .hand-stein { transition: none; }
 }
 

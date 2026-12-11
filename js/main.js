@@ -36,14 +36,18 @@ function zeigeEnde() {
   ende.querySelector('.ende-maskottchen').src = letztesEnde.gewonnen ? 'img/maskottchen-jubelt.png' : 'img/maskottchen-winkt.png';
 }
 
+let stufe = 'einsteiger';
 function starte() {
   ende.hidden = true;
   letztesEnde = null;
   zeige('spiel');
-  spiel.start();
+  spiel.start(stufe);
 }
 
-document.querySelector('[data-action="los"]').addEventListener('click', starte);
+document.querySelectorAll('[data-stufe]').forEach((b) => b.addEventListener('click', () => {
+  stufe = b.dataset.stufe;
+  starte();
+}));
 document.querySelector('[data-action="nochmal"]').addEventListener('click', starte);
 document.querySelector('[data-action="zumStart"]').addEventListener('click', () => { ende.hidden = true; zeige('start'); });
 screens.spiel.querySelector('[data-action="neu"]').addEventListener('click', async () => {
