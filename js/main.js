@@ -1,8 +1,8 @@
 // Korallenkette – Start und Navigation. Kein Speichern: Zustand nur in Variablen, Neuladen = neue Partie.
-import { initLang, applyStatic, toggleLang, onLangChange } from './i18n.js?v=1';
-import { frage } from './dialog.js?v=1';
-import { Spiel } from './spiel.js?v=1';
-import { Anleitung } from './anleitung.js?v=1';
+import { initLang, applyStatic, toggleLang, onLangChange } from './i18n.js?v=2';
+import { frage } from './dialog.js?v=2';
+import { Spiel } from './spiel.js?v=2';
+import { Anleitung } from './anleitung.js?v=2';
 
 initLang();
 applyStatic();

@@ -500,3 +500,28 @@ html:has(body.doc-page) { overflow: auto; height: auto; }
       linear-gradient(180deg, #e6f2ef 0%, #a9d4e1 45%, #3f86a8 85%, #12425f 100%);
   }
 }
+
+/* ---------- iPad quer mit Safari-Leisten: Start und Anleitung passen drauf und dürfen notfalls scrollen ----------
+   Die Seite selbst scrollt nie (Gestensperre). Start und Anleitung tragen .scroll-y: dort ist Wischen mit einem
+   Finger erlaubt. Zentriert wird über automatische Ränder, damit oben nichts abgeschnitten wird, wenn es scrollt. */
+.screen-start, .screen-anleitung {
+  justify-content: flex-start;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+.screen-start > :first-child, .screen-anleitung > :first-child { margin-top: auto; }
+.screen-start > :last-child, .screen-anleitung > :last-child { margin-bottom: auto; }
+@media (max-height: 780px) {
+  .screen-start { gap: 12px; padding-top: 4px; padding-bottom: 12px; }
+  .start-maskottchen { width: 104px; height: 104px; }
+  .tagline { font-size: 27px; }
+  .start-regel { font-size: 19px; padding: 10px 18px; }
+  .stufe-knopf { min-height: 72px; padding: 8px 22px; }
+  .stufe-titel { font-size: 24px; }
+  .screen-anleitung { padding-top: 4px; padding-bottom: 12px; }
+  .anleitung-karte { padding: 14px 28px 18px; gap: 8px; }
+  .anleitung-maskottchen { width: 88px; height: 88px; }
+  .anleitung-text { font-size: 23px; }
+}

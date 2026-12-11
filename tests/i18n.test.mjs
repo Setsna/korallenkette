@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { _TEXTS } from '../js/i18n.js?v=1';
+import { _TEXTS } from '../js/i18n.js?v=2';
 
 const ROOT = new URL('../', import.meta.url);
 

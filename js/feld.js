@@ -1,9 +1,9 @@
 // Korallenkette – Spielfeld-Ansicht: unbegrenztes Raster mit eigenem Verschieben und Zoomen.
 // Kein Browser-Zoom (Gestensperre): Verschieben mit einem Finger/Maus, Zoom über Knöpfe, zwei Finger oder Mausrad.
 
-import { steinElement } from './stein.js?v=1';
-import { key } from './regeln.js?v=1';
-import { t, steinName } from './i18n.js?v=1';
+import { steinElement } from './stein.js?v=2';
+import { key } from './regeln.js?v=2';
+import { t, steinName } from './i18n.js?v=2';
 
 const S = 80;              // Weltpixel pro Feld
 const Z_MIN = 0.35;

@@ -1,8 +1,8 @@
 // Korallenkette – Anleitung „So geht’s“: kurze Schritte mit Beispielreihen aus echten Steinen und dem Maskottchen.
-import { t, steinName, gross } from './i18n.js?v=1';
-import { steinElement } from './stein.js?v=1';
-import { pruefeZug } from './regeln.js?v=1';
-import { rechnung } from './spiel.js?v=1';
+import { t, steinName, gross } from './i18n.js?v=2';
+import { steinElement } from './stein.js?v=2';
+import { pruefeZug } from './regeln.js?v=2';
+import { rechnung } from './spiel.js?v=2';
 
 // Tiere: 0 Krabbe, 1 Schildkröte, 2 Krake, 3 Seepferdchen, 4 Wal · Farben: 0 rot, 1 gelb, 2 grün, 3 blau, 4 rosa
 export const SCHRITTE = [

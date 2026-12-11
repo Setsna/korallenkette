@@ -1,9 +1,9 @@
 // node --test  –  einfacher Computergegner
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { alleZuege, besterZug, computerZieht } from '../js/ki.js?v=1';
-import { neuePartie, zufall } from '../js/partie.js?v=1';
-import { key, pruefeZug } from '../js/regeln.js?v=1';
+import { alleZuege, besterZug, computerZieht } from '../js/ki.js?v=2';
+import { neuePartie, zufall } from '../js/partie.js?v=2';
+import { key, pruefeZug } from '../js/regeln.js?v=2';
 
 let id = 500;
 const s = (tier, farbe) => ({ id: id++, tier, farbe });
@@ -53,7 +53,7 @@ test('Computer gegen Computer: 100 Partien enden, Punkte plausibel', () => {
 });
 
 test('Stufen: alle Entscheidungen gültig; Einsteiger holt im Schnitt weniger Punkte pro Zug als Fortgeschritten', async () => {
-  const { entscheide, fuehreAus } = await import('../js/ki.js?v=1');
+  const { entscheide, fuehreAus } = await import('../js/ki.js?v=2');
   const schnitt = {};
   for (const stufe of ['einsteiger', 'fortgeschritten', 'gierig']) {
     let summe = 0;
@@ -75,7 +75,7 @@ test('Stufen: alle Entscheidungen gültig; Einsteiger holt im Schnitt weniger Pu
 });
 
 test('Entscheidung lässt sich verschicken (Worker): nur einfache Daten', async () => {
-  const { entscheide } = await import('../js/ki.js?v=1');
+  const { entscheide } = await import('../js/ki.js?v=2');
   const p = neuePartie({ rng: zufall(3) });
   const e = entscheide(new Map([...p.feld]), p.haende[0], p.beutel.length, 'einsteiger', zufall(3));
   assert.deepEqual(JSON.parse(JSON.stringify(e)), e);

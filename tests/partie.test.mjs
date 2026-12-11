@@ -1,8 +1,8 @@
 // node --test repo/tests  –  Partie: Beutel, Hände, Tauschen, Aussetzen, Spielende
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { erzeugeSteine, neuePartie, legen, tauschen, aussetzen, moeglich, sieger, zufall } from '../js/partie.js?v=1';
-import { randfelder, pruefeZug, key, BONUS_ENDE } from '../js/regeln.js?v=1';
+import { erzeugeSteine, neuePartie, legen, tauschen, aussetzen, moeglich, sieger, zufall } from '../js/partie.js?v=2';
+import { randfelder, pruefeZug, key, BONUS_ENDE } from '../js/regeln.js?v=2';
 
 const alleSteine = (p) => p.beutel.length + p.haende.reduce((a, h) => a + h.length, 0) + p.feld.size;
 
