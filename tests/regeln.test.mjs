@@ -62,7 +62,7 @@ test('7: zwei Steine, Linie + zwei Querreihen → 6', () => {
 
 test('8: Korallenkette → 5 + 5 = 10', () => {
   const r = ok(feld([['Kb1', 0, 0], ['Sk1', 1, 0], ['Kr1', 2, 0], ['Sp1', 3, 0]]), zug([['Wa1', 4, 0]]), 10);
-  assert.deepEqual(r.reihen, [{ laenge: 5, kette: true }]);
+  assert.deepEqual(r.reihen, [{ laenge: 5, kette: true, felder: ['0,0', '1,0', '2,0', '3,0', '4,0'] }]);
   assert.deepEqual(r.summanden, [5, 5]);
 });
 

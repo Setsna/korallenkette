@@ -2,6 +2,7 @@
 import { initLang, applyStatic, toggleLang, onLangChange } from './i18n.js?v=1';
 import { frage } from './dialog.js?v=1';
 import { Spiel } from './spiel.js?v=1';
+import { Anleitung } from './anleitung.js?v=1';
 
 initLang();
 applyStatic();
@@ -9,6 +10,7 @@ applyStatic();
 const screens = {
   start: document.getElementById('screen-start'),
   spiel: document.getElementById('screen-spiel'),
+  anleitung: document.getElementById('screen-anleitung'),
 };
 const homeBtn = document.querySelector('[data-action="home"]');
 const ende = document.getElementById('ende');
@@ -37,12 +39,21 @@ function zeigeEnde() {
 }
 
 let stufe = 'einsteiger';
+let selbstRechnen = false;   // nicht gespeichert: nach Neuladen wieder aus
 function starte() {
   ende.hidden = true;
   letztesEnde = null;
   zeige('spiel');
-  spiel.start(stufe);
+  spiel.start(stufe, { selbstRechnen });
 }
+
+const rechnenKnopf = document.querySelector('[data-action="rechnen"]');
+rechnenKnopf.addEventListener('click', () => {
+  selbstRechnen = !selbstRechnen;
+  rechnenKnopf.setAttribute('aria-pressed', String(selbstRechnen));
+});
+const anleitung = new Anleitung(screens.anleitung, { onFertig: () => zeige('start') });
+document.querySelector('[data-action="anleitung"]').addEventListener('click', () => { zeige('anleitung'); anleitung.start(); });
 
 document.querySelectorAll('[data-stufe]').forEach((b) => b.addEventListener('click', () => {
   stufe = b.dataset.stufe;
@@ -54,10 +65,10 @@ screens.spiel.querySelector('[data-action="neu"]').addEventListener('click', asy
   if (!spiel.laeuft() || await frage('confirm.neu')) starte();
 });
 homeBtn.addEventListener('click', async () => {
-  if (!spiel.laeuft() || await frage('confirm.start')) { ende.hidden = true; zeige('start'); }
+  if (document.body.dataset.screen !== 'spiel' || !spiel.laeuft() || await frage('confirm.start')) { ende.hidden = true; zeige('start'); }
 });
 document.querySelector('[data-action="lang"]').addEventListener('click', toggleLang);
-onLangChange(() => { spiel.sprache(); if (!ende.hidden) spiel.p && spiel.ende(); });
+onLangChange(() => { spiel.sprache(); anleitung.sprache(); if (!ende.hidden) spiel.p && spiel.ende(); });
 
 // --- Gestensperre (Safari/iPadOS), übernommen aus dem Seepferdchen-Schach ---
 for (const type of ['gesturestart', 'gesturechange', 'gestureend']) {

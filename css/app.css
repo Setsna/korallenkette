@@ -334,3 +334,100 @@ main { flex: 1; min-height: 0; display: flex; }
   object-fit: contain;
   pointer-events: none;
 }
+
+/* ---------- Etappe 5: Startoptionen, Anleitung, Selbst-Rechnen ---------- */
+:root {
+  --ok: #1f7a4d;       /* Rückmeldung nie nur über Farbe: immer mit ✓ / ✗ */
+  --nein: #b3261e;
+}
+.start-optionen { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; align-items: center; }
+.schalter {
+  font: inherit;
+  font-size: 20px;
+  color: var(--navy);
+  min-height: 52px;
+  padding: 0 20px 0 12px;
+  border-radius: 999px;
+  border: 2px solid rgba(11, 49, 85, 0.25);
+  background: var(--panel);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.schalter-kasten {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 3px solid var(--navy);
+  background: var(--weiss);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+.schalter[aria-pressed="true"] .schalter-kasten { background: var(--navy); color: var(--weiss); }
+.schalter[aria-pressed="true"] .schalter-kasten::after { content: "✓"; font-size: 20px; }
+.schalter:focus-visible { outline: 4px solid var(--akzent); outline-offset: 3px; }
+
+.screen-anleitung { align-items: center; justify-content: center; padding: 8px 24px 24px; }
+.anleitung-karte {
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 20px 32px 24px;
+  width: min(760px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.anleitung-maskottchen { width: 120px; height: 120px; }
+.anleitung-schritt { margin: 0; font-size: 18px; }
+.anleitung-text { margin: 0; font-size: 26px; min-height: 2.6em; }
+.anleitung-beispiele { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; min-height: 110px; }
+.beispiel { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.beispiel-reihe { display: flex; gap: 4px; }
+.beispiel-reihe .stein { --stein: 72px; }
+.beispiel-urteil { margin: 0; font-size: 20px; font-weight: 700; }
+.beispiel.passt .beispiel-urteil { color: var(--ok); }
+.beispiel.passt-nicht .beispiel-urteil { color: var(--nein); }
+.beispiel.passt-nicht .beispiel-reihe { opacity: 0.85; }
+.anleitung-knoepfe { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+.rechnen { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.rechnen-frage { margin: 0; font-size: 20px; font-weight: 700; max-width: 220px; }
+.rechnen-anzeige {
+  min-width: 72px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  font-size: 36px;
+  font-weight: 700;
+  background: var(--weiss);
+  border: 3px solid var(--navy);
+  border-radius: 14px;
+  padding: 0 12px;
+}
+.ziffern { display: flex; gap: 6px; flex-wrap: wrap; }
+.ziffer { width: 52px; padding: 0; font-size: 24px; font-weight: 700; }
+.ziffer-ok { padding: 0 20px; }
+
+.feld-welt .stein.gezaehlt { outline: 5px solid var(--navy); outline-offset: 1px; }
+.zaehl-marke {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--weiss);
+  font-size: 20px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  white-space: nowrap;
+  border: 2px solid var(--weiss);
+  pointer-events: none;
+  z-index: 2;
+}

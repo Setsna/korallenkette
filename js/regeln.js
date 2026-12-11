@@ -59,7 +59,7 @@ function reiheDurch(feld, x, y, dx, dy) {
 
 /**
  * Prüft einen Zug und zählt die Punkte. Das Feld bleibt unverändert.
- * Ergebnis: { ok: true, punkte, reihen: [{ laenge, kette }], summanden: [Zahl …] }
+ * Ergebnis: { ok: true, punkte, reihen: [{ laenge, kette, felder: ["x,y" …] }], summanden: [Zahl …] }
  *       oder { ok: false, grund, … }  grund: leer | besetzt | doppeltePosition | keineLinie |
  *                                         luecke | nichtAngelegt | doppelt | gemischt
  */
@@ -111,7 +111,11 @@ export function pruefeZug(feld, zug, n = N) {
       gezaehlt.add(r.start);
       const fehler = pruefeReihe(r.steine);
       if (fehler) return { ok: false, ...fehler };
-      if (r.steine.length >= 2) reihen.push({ laenge: r.steine.length, kette: r.steine.length === n });
+      if (r.steine.length >= 2) {
+        const [sx, sy] = r.start.split(',').map(Number);
+        const felder = r.steine.map((_, i) => key(sx + i * dx, sy + i * dy));
+        reihen.push({ laenge: r.steine.length, kette: r.steine.length === n, felder });
+      }
     }
   }
 

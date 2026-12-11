@@ -23,6 +23,7 @@
   <link rel="modulepreload" href="js/regeln.js?v=1">
   <link rel="modulepreload" href="js/partie.js?v=1">
   <link rel="modulepreload" href="js/ki.js?v=1">
+  <link rel="modulepreload" href="js/anleitung.js?v=1">
   <!-- computer-worker.js lädt der Browser selbst, wenn der Computer das erste Mal zieht -->
   <script type="module" src="js/main.js?v=1"></script>
 </head>
@@ -55,7 +56,29 @@
           <span class="stufe-sub" data-i18n="stufe.fortgeschritten.sub"></span>
         </button>
       </div>
+      <div class="start-optionen">
+        <button type="button" class="schalter" data-action="rechnen" aria-pressed="false">
+          <span class="schalter-kasten" aria-hidden="true"></span>
+          <span data-i18n="start.rechnen">Ich rechne selbst</span>
+        </button>
+        <button type="button" class="btn btn-ghost" data-action="anleitung"><span data-i18n="start.anleitung">So geht’s</span></button>
+      </div>
       <a class="link-btn" href="https://lernlagune.de/" data-i18n="link.lernlagune">Zur Lernlagune</a>
+    </section>
+
+    <!-- Anleitung -->
+    <section id="screen-anleitung" class="screen screen-anleitung" hidden>
+      <div class="anleitung-karte">
+        <img class="anleitung-maskottchen" src="img/maskottchen-winkt.png" alt="" draggable="false">
+        <p class="anleitung-schritt"></p>
+        <p class="anleitung-text" aria-live="polite"></p>
+        <div class="anleitung-beispiele"></div>
+        <div class="anleitung-knoepfe">
+          <button type="button" class="btn btn-ghost btn-gross" data-action="anleitungZurueck"><span data-i18n="btn.zurueckSchritt">Zurück</span></button>
+          <button type="button" class="btn btn-primary btn-gross" data-action="anleitungWeiter"><span data-i18n="btn.weiter">Weiter</span></button>
+          <button type="button" class="btn btn-primary btn-gross" data-action="anleitungFertig"><span data-i18n="btn.verstanden">Verstanden!</span></button>
+        </div>
+      </div>
     </section>
 
     <!-- Spiel -->
@@ -89,6 +112,24 @@
 
       <div class="hand-leiste">
         <div class="hand" role="group" data-i18n-aria="hand.label"></div>
+        <div class="rechnen" hidden>
+          <p class="rechnen-frage" data-i18n="rechnen.frage">Wie viele Punkte bekommst du?</p>
+          <output class="rechnen-anzeige" aria-live="polite">?</output>
+          <div class="ziffern">
+            <button type="button" class="btn btn-ghost ziffer" data-ziffer="1">1</button>
+            <button type="button" class="btn btn-ghost ziffer" data-ziffer="2">2</button>
+            <button type="button" class="btn btn-ghost ziffer" data-ziffer="3">3</button>
+            <button type="button" class="btn btn-ghost ziffer" data-ziffer="4">4</button>
+            <button type="button" class="btn btn-ghost ziffer" data-ziffer="5">5</button>
+            <button type="button" class="btn btn-ghost ziffer" data-ziffer="6">6</button>
+            <button type="button" class="btn btn-ghost ziffer" data-ziffer="7">7</button>
+            <button type="button" class="btn btn-ghost ziffer" data-ziffer="8">8</button>
+            <button type="button" class="btn btn-ghost ziffer" data-ziffer="9">9</button>
+            <button type="button" class="btn btn-ghost ziffer" data-ziffer="0">0</button>
+            <button type="button" class="btn btn-ghost ziffer" data-ziffer="weg" data-i18n-aria="rechnen.loeschen">⌫</button>
+            <button type="button" class="btn btn-primary ziffer-ok" data-action="rechnenOk"><span data-i18n="btn.ok">OK</span></button>
+          </div>
+        </div>
         <div class="hand-knoepfe">
           <button type="button" class="btn btn-ghost" data-action="zurueck"><span data-i18n="btn.zurueck">Zurücknehmen</span></button>
           <button type="button" class="btn btn-primary" data-action="fertig"><span data-i18n="btn.fertig">Zug fertig</span></button>

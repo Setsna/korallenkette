@@ -63,8 +63,9 @@ export class FeldAnsicht {
    * @param {{x,y}[]} slots       freie Felder, die man antippen kann
    * @param {Set<string>} erlaubt Schlüssel "x,y" der Felder, auf die der gewählte Stein passt
    * @param {Set<string>} zuletzt Schlüssel der Steine aus dem letzten Computerzug
+   * @param {{laenge, kette, felder}[]} zaehlen  Reihen, die beim Selbst-Rechnen markiert werden (mit Zahl am Ende)
    */
-  zeichne(feld, neu = [], slots = [], erlaubt = new Set(), zuletzt = new Set()) {
+  zeichne(feld, neu = [], slots = [], erlaubt = new Set(), zuletzt = new Set(), zaehlen = []) {
     const teile = [];
     for (const [k, stein] of feld) {
       const [x, y] = k.split(',').map(Number);
@@ -89,6 +90,21 @@ export class FeldAnsicht {
       b.setAttribute('aria-label', t('feld.frei'));
       this.setze(b, x, y);
       teile.push(b);
+    }
+    // Selbst-Rechnen: gezählte Reihen markieren, am Ende jeder Reihe ihre Länge
+    const gezaehlt = new Set(zaehlen.flatMap((r) => r.felder));
+    for (const el of teile) {
+      if (el.classList.contains('stein') && gezaehlt.has(key(Number(el.dataset.x), Number(el.dataset.y)))) el.classList.add('gezaehlt');
+    }
+    for (const r of zaehlen) {
+      const [x, y] = r.felder[r.felder.length - 1].split(',').map(Number);
+      const waagerecht = r.felder[1].split(',')[1] === r.felder[0].split(',')[1];
+      const m = document.createElement('span');
+      m.className = 'zaehl-marke';
+      m.textContent = r.kette ? `${r.laenge} + 5` : String(r.laenge);
+      m.style.left = `${waagerecht ? x * S + S - 6 : x * S + S / 2}px`;
+      m.style.top = `${waagerecht ? y * S + S / 2 : y * S + S - 6}px`;
+      teile.push(m);
     }
     this.welt.replaceChildren(...teile);
 

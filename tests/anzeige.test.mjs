@@ -31,3 +31,19 @@ test('Begründungen nennen die Steine richtig (DE und EN)', () => {
   assert.equal(begruendung(gemischt), 'The pink seahorse and the green whale share neither colour nor animal.');
   setLang('de');
 });
+
+test('Anleitung: Jedes Beispiel ist wirklich gültig bzw. ungültig und die Punkte stimmen', async () => {
+  const { SCHRITTE, beispielRechnung } = await import('../js/anleitung.js?v=1');
+  setLang('de');
+  const { pruefeReihe } = await import('../js/regeln.js?v=1');
+  let anzahl = 0;
+  for (const s of SCHRITTE) {
+    for (const b of s.beispiele) {
+      const steine = b.steine.map(([tier, farbe]) => ({ tier, farbe }));
+      assert.equal(pruefeReihe(steine) === null, b.passt, JSON.stringify(b.steine));
+      if (b.punkte) assert.match(beispielRechnung(steine), /^(3|5 \+ 5 \(Bonus\) = 10)$/);
+      anzahl++;
+    }
+  }
+  assert.ok(anzahl >= 5);
+});

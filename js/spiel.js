@@ -50,10 +50,19 @@ export class Spiel {
       const b = e.target.closest('[data-id]');
       if (b) this.tippeHand(Number(b.dataset.id));
     });
+    // Zahlenfeld für „Ich rechne selbst“
+    this.rechnenEl = screen.querySelector('.rechnen');
+    this.rechnenEl.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-ziffer]');
+      if (b) this.ziffer(b.dataset.ziffer);
+    });
+    this.knopf('rechnenOk').addEventListener('click', () => this.rechnenPruefen());
   }
 
-  start(stufe = 'einsteiger') {
+  start(stufe = 'einsteiger', { selbstRechnen = false } = {}) {
     this.stufe = stufe;
+    this.selbstRechnen = selbstRechnen;
+    this.rechnen = null;        // beim Selbst-Rechnen: { r, eingabe, versuche, zeigen }
     this.runde = (this.runde || 0) + 1;   // Antworten des Workers aus einer alten Partie verwerfen
     this.p = neuePartie({ spieler: 2 });
     this.auswahl = null;        // id des gewählten Handsteins
@@ -125,12 +134,19 @@ export class Spiel {
       erlaubt = new Set(erlaubteFelder(p.feld, this.neu, gewaehlt, p.n).map(({ x, y }) => key(x, y)));
     }
     this.erlaubtAnzahl = erlaubt.size;
-    this.feld.zeichne(p.feld, this.neu, slots, erlaubt, this.zuletzt);
+    const zaehlen = this.rechnen && this.rechnen.zeigen ? this.rechnen.r.reihen : [];
+    this.feld.zeichne(p.feld, this.neu, this.rechnen ? [] : slots, erlaubt, this.zuletzt, zaehlen);
+
+    // Zahlenfeld statt Hand, solange das Kind rechnet
+    const rechnet = meinZug && !!this.rechnen;
+    this.rechnenEl.hidden = !rechnet;
+    this.handEl.hidden = rechnet;
+    if (rechnet) this.rechnenEl.querySelector('.rechnen-anzeige').textContent = this.rechnen.eingabe || '?';
 
     // Knöpfe
     const m = moeglich(p);
     const zeigen = (a, an) => { this.knopf(a).hidden = !an; };
-    zeigen('fertig', meinZug && !this.tauschen && this.neu.length > 0);
+    zeigen('fertig', meinZug && !this.tauschen && this.neu.length > 0 && !rechnet);
     zeigen('zurueck', meinZug && !this.tauschen && this.neu.length > 0);
     zeigen('tauschen', meinZug && !this.tauschen && this.neu.length === 0 && m.tauschen);
     zeigen('tauschenOk', meinZug && this.tauschen);
@@ -149,6 +165,7 @@ export class Spiel {
     if (this.computerDran) return t('status.computer');
     if (!meinZug) return '';
     if (this.tauschen) return t('status.tauschen');
+    if (this.rechnen) return t('rechnen.status');
     if (this.neu.length > 0) return t('status.weiter');
     if (!m.legen) return m.tauschen ? t('status.mussTauschen') : t('status.mussAussetzen');
     if (this.auswahl !== null) return this.erlaubtAnzahl > 0 ? t('status.feld') : t('status.keinFeld');
@@ -198,6 +215,7 @@ export class Spiel {
 
   nimmZurueck(x, y) {
     // Einzelnen Stein zurück in die Hand. Danach muss der Rest noch ein gültiger Zug sein, sonst alle zurück.
+    this.rechnen = null;
     const rest = this.neu.filter((z) => !(z.x === x && z.y === y));
     this.neu = rest.length === 0 || pruefeZug(this.p.feld, rest, this.p.n).ok ? rest : [];
     this.hinweis = null;
@@ -205,6 +223,7 @@ export class Spiel {
   }
 
   allesZurueck() {
+    this.rechnen = null;
     this.neu = [];
     this.auswahl = null;
     this.hinweis = null;
@@ -213,19 +232,69 @@ export class Spiel {
 
   fertig() {
     if (this.neu.length === 0) return;
+    if (this.selbstRechnen && !this.rechnen) {
+      // Erst rechnet das Kind, dann wird gelegt
+      const r = pruefeZug(this.p.feld, this.neu, this.p.n);
+      if (r.ok) {
+        this.rechnen = { r, eingabe: '', versuche: 0, zeigen: false };
+        this.hinweis = null;
+        this.maskottchen = 'denkt';
+        this.zeichne();
+        return;
+      }
+    }
+    this.legeJetzt((text) => t('rechnung.du', { rechnung: text }));
+  }
+
+  /** Zug wirklich legen; `beschriftung` macht aus der Rechnung den angezeigten Satz. */
+  legeJetzt(beschriftung, maskottchen) {
     const zug = this.neu.map((z) => ({ x: z.x, y: z.y, steinId: z.stein.id }));
     const r = legen(this.p, zug);
     if (!r.ok) { // sollte nicht vorkommen, weil jeder Zwischenstand geprüft ist
+      this.rechnen = null;
       this.hinweis = () => begruendung(r);
       this.zeichne();
       return;
     }
+    this.rechnen = null;
     this.neu = [];
     this.auswahl = null;
     this.zuletzt = new Set();
-    this.rechnungText = () => t('rechnung.du', { rechnung: rechnung(r) }) + (r.reihen.some((x) => x.kette) ? ` – ${t('rechnung.kette')}` : '');
-    this.maskottchen = r.reihen.some((x) => x.kette) || r.punkte >= 10 ? 'jubelt' : 'winkt';
+    this.rechnungText = () => beschriftung(rechnung(r)) + (r.reihen.some((x) => x.kette) ? ` – ${t('rechnung.kette')}` : '');
+    this.maskottchen = maskottchen || (r.reihen.some((x) => x.kette) || r.punkte >= 10 ? 'jubelt' : 'winkt');
     this.nachZug();
+  }
+
+  // --- Ich rechne selbst ---
+
+  ziffer(z) {
+    if (!this.rechnen) return;
+    const e = this.rechnen.eingabe;
+    if (z === 'weg') this.rechnen.eingabe = e.slice(0, -1);
+    else if (e.length < 2) this.rechnen.eingabe = e === '0' ? z : e + z;
+    this.zeichne();
+  }
+
+  rechnenPruefen() {
+    const rc = this.rechnen;
+    if (!rc || rc.eingabe === '') return;
+    if (Number(rc.eingabe) === rc.r.punkte) {
+      this.legeJetzt((text) => t('rechnen.richtig', { rechnung: text }), 'jubelt');
+      return;
+    }
+    rc.versuche++;
+    if (rc.versuche === 1) {
+      // Erster Fehler: Reihen auf dem Feld markieren, nochmal versuchen
+      rc.zeigen = true;
+      rc.eingabe = '';
+      this.hinweis = () => t(rc.r.reihen.length ? 'rechnen.fast' : 'rechnen.fastErster');
+      this.maskottchen = 'denkt';
+      this.zeichne();
+      return;
+    }
+    // Zweiter Fehler: Lösung zeigen und weiter (Punkte gibt es trotzdem)
+    this.hinweis = null;
+    this.legeJetzt((text) => t('rechnen.loesung', { rechnung: text }), 'winkt');
   }
 
   tauschModus(an) {
