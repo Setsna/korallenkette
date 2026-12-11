@@ -1,8 +1,8 @@
 // Korallenkette – Computergegner (ohne DOM, läuft im Web Worker js/computer-worker.js oder im Hauptthread).
 // Sucht alle Züge (Stein für Stein, jeder Zwischenstand gültig) und wählt je nach Stufe.
 
-import { N, pruefeZug, erlaubteFelder } from './regeln.js?v=2';
-import { legen, tauschen, aussetzen } from './partie.js?v=2';
+import { N, pruefeZug, erlaubteFelder } from './regeln.js?v=3';
+import { legen, tauschen, aussetzen } from './partie.js?v=3';
 
 /**
  * Alle gültigen Züge mit dieser Hand (ohne Doppelte in der Reihenfolge).

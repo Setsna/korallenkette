@@ -1,7 +1,7 @@
 // Korallenkette – Partie: Beutel, Hände, Reihenfolge, Tauschen, Aussetzen, Spielende.
 // Reine Logik ohne DOM. Kein Speichern: Der Zustand lebt nur in diesem Objekt.
 
-import { N, KOPIEN, HAND, BONUS_ENDE, key, pruefeZug, kannLegen } from './regeln.js?v=2';
+import { N, KOPIEN, HAND, BONUS_ENDE, key, pruefeZug, kannLegen } from './regeln.js?v=3';
 
 /** Alle Steine: jede Kombination aus Tier und Farbe `kopien`-mal. */
 export function erzeugeSteine(n = N, kopien = KOPIEN) {

@@ -1,8 +1,8 @@
 // Korallenkette – Anleitung „So geht’s“: kurze Schritte mit Beispielreihen aus echten Steinen und dem Maskottchen.
-import { t, steinName, gross } from './i18n.js?v=2';
-import { steinElement } from './stein.js?v=2';
-import { pruefeZug } from './regeln.js?v=2';
-import { rechnung } from './spiel.js?v=2';
+import { t, steinName, gross } from './i18n.js?v=3';
+import { steinElement } from './stein.js?v=3';
+import { pruefeZug } from './regeln.js?v=3';
+import { rechnung } from './spiel.js?v=3';
 
 // Tiere: 0 Krabbe, 1 Schildkröte, 2 Krake, 3 Seepferdchen, 4 Wal · Farben: 0 rot, 1 gelb, 2 grün, 3 blau, 4 rosa
 export const SCHRITTE = [
@@ -52,7 +52,7 @@ export class Anleitung {
     const letzter = this.i === SCHRITTE.length - 1;
     this.el.querySelector('.anleitung-schritt').textContent = t('anleitung.schritt', { n: this.i + 1, m: SCHRITTE.length });
     this.el.querySelector('.anleitung-text').textContent = t(s.text);
-    this.el.querySelector('.anleitung-maskottchen').src = `img/maskottchen-${s.bild}.png`;
+    this.el.querySelector('.anleitung-maskottchen').src = `img/maskottchen-${s.bild}.webp`;
     this.el.querySelector('.anleitung-beispiele').replaceChildren(...s.beispiele.map((b) => {
       const zeile = document.createElement('div');
       zeile.className = `beispiel ${b.passt ? 'passt' : 'passt-nicht'}`;

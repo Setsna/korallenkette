@@ -1,20 +1,20 @@
 // Korallenkette – Spielbildschirm: ein Kind (Spieler 0) gegen den Computer (Spieler 1).
 // Zustand nur im Speicher. Logik steckt in regeln.js / partie.js / ki.js, hier nur Bedienung und Anzeige.
 
-import { t, steinName, gross } from './i18n.js?v=2';
-import { key, pruefeZug, erlaubteFelder, randfelder } from './regeln.js?v=2';
-import { neuePartie, legen, tauschen, aussetzen, moeglich, sieger } from './partie.js?v=2';
-import { entscheide, fuehreAus } from './ki.js?v=2';
-import { steinElement } from './stein.js?v=2';
-import { FeldAnsicht } from './feld.js?v=2';
+import { t, steinName, gross } from './i18n.js?v=3';
+import { key, pruefeZug, erlaubteFelder, randfelder } from './regeln.js?v=3';
+import { neuePartie, legen, tauschen, aussetzen, moeglich, sieger } from './partie.js?v=3';
+import { entscheide, fuehreAus } from './ki.js?v=3';
+import { steinElement } from './stein.js?v=3';
+import { FeldAnsicht } from './feld.js?v=3';
 
 const KIND = 0;
 const COMPUTER = 1;
 const DENKZEIT = 900;      // ms, damit man sieht, dass der Computer dran ist
 const MASKOTTCHEN = {
-  winkt: 'img/maskottchen-winkt.png',
-  jubelt: 'img/maskottchen-jubelt.png',
-  denkt: 'img/maskottchen-denkt.png',
+  winkt: 'img/maskottchen-winkt.webp',
+  jubelt: 'img/maskottchen-jubelt.webp',
+  denkt: 'img/maskottchen-denkt.webp',
 };
 
 /** „3 + 5 + 5 (Bonus) = 13“ aus dem Ergebnis von legen() */
@@ -359,7 +359,7 @@ export class Spiel {
   worker() {
     if (this.w !== undefined) return this.w;
     try {
-      this.w = new Worker(new URL('./computer-worker.js?v=2', import.meta.url), { type: 'module' });
+      this.w = new Worker(new URL('./computer-worker.js?v=3', import.meta.url), { type: 'module' });
       this.w.onmessage = (e) => {
         const d = e.data;
         const p = this.p;

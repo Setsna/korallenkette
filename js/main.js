@@ -1,8 +1,8 @@
 // Korallenkette – Start und Navigation. Kein Speichern: Zustand nur in Variablen, Neuladen = neue Partie.
-import { initLang, applyStatic, toggleLang, onLangChange } from './i18n.js?v=2';
-import { frage } from './dialog.js?v=2';
-import { Spiel } from './spiel.js?v=2';
-import { Anleitung } from './anleitung.js?v=2';
+import { initLang, applyStatic, toggleLang, onLangChange } from './i18n.js?v=3';
+import { frage } from './dialog.js?v=3';
+import { Spiel } from './spiel.js?v=3';
+import { Anleitung } from './anleitung.js?v=3';
 
 initLang();
 applyStatic();
@@ -36,7 +36,7 @@ function zeigeEnde() {
   if (!letztesEnde) return;
   ende.querySelector('.ende-text').textContent = letztesEnde.text;
   ende.querySelector('.ende-grund').textContent = letztesEnde.grund;
-  ende.querySelector('.ende-maskottchen').src = letztesEnde.gewonnen ? 'img/maskottchen-jubelt.png' : 'img/maskottchen-winkt.png';
+  ende.querySelector('.ende-maskottchen').src = letztesEnde.gewonnen ? 'img/maskottchen-jubelt.webp' : 'img/maskottchen-winkt.webp';
 }
 
 let stufe = 'einsteiger';
