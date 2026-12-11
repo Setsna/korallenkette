@@ -1,7 +1,7 @@
 // node --test repo/tests  –  Handbeispiele aus docs/REGELN.md (Nr. 1–20)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pruefeZug, pruefeReihe, erlaubteFelder, kannLegen, key } from '../js/regeln.js?v=3';
+import { pruefeZug, pruefeReihe, erlaubteFelder, kannLegen, key } from '../js/regeln.js?v=4';
 
 // Kürzel wie in REGELN.md: Kb Krabbe, Sk Schildkröte, Kr Krake, Sp Seepferdchen, Wa Wal; Ziffer = Farbe 1–5
 const TIER = { Kb: 0, Sk: 1, Kr: 2, Sp: 3, Wa: 4 };

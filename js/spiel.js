@@ -1,12 +1,12 @@
 // Korallenkette – Spielbildschirm: ein Kind (Spieler 0) gegen den Computer (Spieler 1).
 // Zustand nur im Speicher. Logik steckt in regeln.js / partie.js / ki.js, hier nur Bedienung und Anzeige.
 
-import { t, steinName, gross } from './i18n.js?v=3';
-import { key, pruefeZug, erlaubteFelder, randfelder } from './regeln.js?v=3';
-import { neuePartie, legen, tauschen, aussetzen, moeglich, sieger } from './partie.js?v=3';
-import { entscheide, fuehreAus } from './ki.js?v=3';
-import { steinElement } from './stein.js?v=3';
-import { FeldAnsicht } from './feld.js?v=3';
+import { t, steinName, gross } from './i18n.js?v=4';
+import { key, pruefeZug, erlaubteFelder, randfelder } from './regeln.js?v=4';
+import { neuePartie, legen, tauschen, aussetzen, moeglich, sieger } from './partie.js?v=4';
+import { entscheide, fuehreAus } from './ki.js?v=4';
+import { steinElement } from './stein.js?v=4';
+import { FeldAnsicht } from './feld.js?v=4';
 
 const KIND = 0;
 const COMPUTER = 1;
@@ -359,7 +359,7 @@ export class Spiel {
   worker() {
     if (this.w !== undefined) return this.w;
     try {
-      this.w = new Worker(new URL('./computer-worker.js?v=3', import.meta.url), { type: 'module' });
+      this.w = new Worker(new URL('./computer-worker.js?v=4', import.meta.url), { type: 'module' });
       this.w.onmessage = (e) => {
         const d = e.data;
         const p = this.p;

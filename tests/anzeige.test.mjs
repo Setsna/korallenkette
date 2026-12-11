@@ -1,9 +1,9 @@
 // node --test  –  Texte, die das Kind sieht: Rechnung und Begründungen (DE/EN)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { rechnung, begruendung } from '../js/spiel.js?v=3';
-import { setLang } from '../js/i18n.js?v=3';
-import { pruefeZug, key } from '../js/regeln.js?v=3';
+import { rechnung, begruendung } from '../js/spiel.js?v=4';
+import { setLang } from '../js/i18n.js?v=4';
+import { pruefeZug, key } from '../js/regeln.js?v=4';
 
 // setLang ruft applyStatic auf, das braucht ein document – für den Test reicht ein leeres
 globalThis.document = { documentElement: {}, querySelectorAll: () => [], title: '' };
@@ -33,9 +33,9 @@ test('Begründungen nennen die Steine richtig (DE und EN)', () => {
 });
 
 test('Anleitung: Jedes Beispiel ist wirklich gültig bzw. ungültig und die Punkte stimmen', async () => {
-  const { SCHRITTE, beispielRechnung } = await import('../js/anleitung.js?v=3');
+  const { SCHRITTE, beispielRechnung } = await import('../js/anleitung.js?v=4');
   setLang('de');
-  const { pruefeReihe } = await import('../js/regeln.js?v=3');
+  const { pruefeReihe } = await import('../js/regeln.js?v=4');
   let anzahl = 0;
   for (const s of SCHRITTE) {
     for (const b of s.beispiele) {

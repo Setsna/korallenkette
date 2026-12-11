@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { bildpfad } from '../js/stein.js?v=3';
+import { bildpfad } from '../js/stein.js?v=4';
 
 const ROOT = new URL('../', import.meta.url);
 

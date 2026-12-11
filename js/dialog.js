@@ -1,5 +1,5 @@
 // Rückfrage im eigenen Dialog (kein window.confirm: blockiert und sieht auf dem iPad fremd aus).
-import { t } from './i18n.js?v=3';
+import { t } from './i18n.js?v=4';
 
 const box = () => document.getElementById('rueckfrage');
 

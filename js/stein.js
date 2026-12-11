@@ -1,7 +1,7 @@
 // Korallenkette – ein Stein als DOM-Element (Bild auf hellem Sandgrund, Navy-Rand).
 // Bilder: img/<tier>-<farbe>.webp (256 px, WebP Qualität 85; PNG daneben nur als Vorlage/Favicon; ChatGPT, aufbereitet mit tools/bilder_aufbereiten.py)
 
-import { TIERE } from './regeln.js?v=3';
+import { TIERE } from './regeln.js?v=4';
 
 export const FARBEN = ['rot', 'gelb', 'gruen', 'blau', 'rosa'];  // Farbnummer 0 … 4
 export const FARBWERTE = ['#E2382C', '#F0E442', '#009E73', '#1F4FA3', '#F49AC1'];

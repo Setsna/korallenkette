@@ -525,3 +525,20 @@ html:has(body.doc-page) { overflow: auto; height: auto; }
   .anleitung-maskottchen { width: 88px; height: 88px; }
   .anleitung-text { font-size: 23px; }
 }
+
+/* Links unten am Start: Knopf („Für Eltern & Lehrkräfte“) und Link („Zur Lernlagune“) gleich gebaut und mittig,
+   sonst steht der Link-Text höher als der Knopf-Text (Ingos iPad-Test 11.12.2026). Tippfläche mind. 44 px. */
+.start-links { align-items: center; }
+.start-links .link-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 6px;
+  margin: 0;
+  line-height: 1.2;
+  font: inherit;
+  font-size: 20px;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
