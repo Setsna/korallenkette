@@ -46,6 +46,13 @@ export class FeldAnsicht {
       if (ziel.classList.contains('slot')) this.cb.onFeld(x, y);
       else if (ziel.classList.contains('neu')) this.cb.onNeu(x, y);
     });
+    // Tastatur: neu gelegten Stein mit Enter/Leertaste zurücknehmen
+    this.welt.addEventListener('keydown', (e) => {
+      const ziel = e.target.closest('.stein.neu');
+      if (!ziel || (e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault();
+      this.cb.onNeu(Number(ziel.dataset.x), Number(ziel.dataset.y));
+    });
     platz.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => {
       const r = platz.getBoundingClientRect();
       if (b.dataset.zoom === 'plus') this.zoomUm(1.25, r.width / 2, r.height / 2);
@@ -86,8 +93,9 @@ export class FeldAnsicht {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'slot';
-      if (erlaubt.has(key(x, y))) b.classList.add('erlaubt');
-      b.setAttribute('aria-label', t('feld.frei'));
+      const passt = erlaubt.has(key(x, y));
+      if (passt) b.classList.add('erlaubt');
+      b.setAttribute('aria-label', t(passt ? 'feld.passt' : 'feld.frei'));
       this.setze(b, x, y);
       teile.push(b);
     }

@@ -226,7 +226,7 @@ main { flex: 1; min-height: 0; display: flex; }
 @keyframes leuchten { 50% { background: rgba(255, 183, 3, 0.6); } }
 .feld-welt .stein.neu { outline: 5px solid var(--akzent); outline-offset: 1px; cursor: pointer; }
 .feld-welt .stein.zuletzt {
-  outline: 5px solid var(--koralle);
+  outline: 5px dashed var(--koralle);   /* gestrichelt: unterscheidet sich nicht nur über die Farbe von den eigenen neuen Steinen (gelb, durchgehend) */
   outline-offset: 1px;
   animation: aufploppen 0.5s ease-out;
 }
