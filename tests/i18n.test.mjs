@@ -31,13 +31,15 @@ test('Kein Speichern: weder localStorage, sessionStorage, indexedDB noch Cookies
   }
 });
 
-test('Keine externen Anfragen: keine http(s)-Adressen außer dem Lernlagune-Link', () => {
+test('Keine externen Anfragen: nichts Fremdes wird geladen; Links nur zur Lernlagune und zum eigenen Repo', () => {
   const html = readdirSync(ROOT).filter((f) => f.endsWith('.html'));
   for (const f of html) {
     const s = readFileSync(new URL(f, ROOT), 'utf8');
     for (const [url] of s.matchAll(/(?:src|href)="(https?:[^"]+)"/g)) {
-      assert.match(url, /^href="https:\/\/lernlagune\.de\//, `${f}: ${url}`);
+      assert.match(url, /^href="https:\/\/(lernlagune\.de\/|github\.com\/Setsna\/korallenkette\/)/, `${f}: ${url}`);
     }
+    // <link> (CSS, Schriften, Icons) und <script> immer lokal
+    for (const [tag] of s.matchAll(/<(?:link|script)[^>]*>/g)) assert.doesNotMatch(tag, /https?:/, `${f}: ${tag}`);
   }
   const css = readFileSync(new URL('css/app.css', ROOT), 'utf8');
   assert.doesNotMatch(css, /url\(\s*['"]?https?:/);

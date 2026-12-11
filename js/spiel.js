@@ -231,7 +231,7 @@ export class Spiel {
   }
 
   fertig() {
-    if (this.neu.length === 0) return;
+    if (!this.p || !this.neu || this.neu.length === 0) return;
     if (this.selbstRechnen && !this.rechnen) {
       // Erst rechnet das Kind, dann wird gelegt
       const r = pruefeZug(this.p.feld, this.neu, this.p.n);

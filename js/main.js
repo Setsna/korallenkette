@@ -11,6 +11,7 @@ const screens = {
   start: document.getElementById('screen-start'),
   spiel: document.getElementById('screen-spiel'),
   anleitung: document.getElementById('screen-anleitung'),
+  info: document.getElementById('screen-info'),
 };
 const homeBtn = document.querySelector('[data-action="home"]');
 const ende = document.getElementById('ende');
@@ -53,6 +54,7 @@ rechnenKnopf.addEventListener('click', () => {
   rechnenKnopf.setAttribute('aria-pressed', String(selbstRechnen));
 });
 const anleitung = new Anleitung(screens.anleitung, { onFertig: () => zeige('start') });
+document.querySelector('[data-action="info"]').addEventListener('click', () => zeige('info'));
 document.querySelector('[data-action="anleitung"]').addEventListener('click', () => { zeige('anleitung'); anleitung.start(); });
 
 document.querySelectorAll('[data-stufe]').forEach((b) => b.addEventListener('click', () => {
